@@ -25,43 +25,50 @@
 
   * { box-sizing: border-box; margin: 0; padding: 0; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 
-  /* MAGIA PARA SAFARI: Adaptación de altura real */
+  /* ALTURA REAL EN SAFARI: ya no fijamos "height", sólo "min-height",
+     para que el contenido pueda crecer y hacer scroll si no cabe */
   html {
-    height: -webkit-fill-available;
+    min-height: 100%;
   }
 
   body {
     background: radial-gradient(circle at 50% 0%, #2e1a47 0%, var(--bg-mid) 40%, var(--bg-deep) 100%);
     color: var(--ink);
     font-family: 'Outfit', sans-serif;
-    
-    /* Altura dinámica para iOS */
-    min-height: 100dvh; 
-    min-height: -webkit-fill-available; 
-    
+
+    /* Altura dinámica para iOS, pero permitiendo crecer */
+    min-height: 100dvh;
+    min-height: -webkit-fill-available;
+
     display: flex; justify-content: center; align-items: center;
-    padding: 16px;
-    overflow: hidden;
+    padding: 24px 16px;
+
+    /* FIX: en vez de overflow:hidden (que recortaba el contenido en
+       horizontal), permitimos scroll vertical cuando no cabe */
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: contain;
+
     perspective: 1200px;
     transition: background 2s cubic-bezier(0.4, 0, 0.2, 1);
-    
-    /* Prevenir selección de texto al tocar rápido en iPhone */
+
     -webkit-user-select: none;
     user-select: none;
   }
 
   body.lights-out { background: radial-gradient(circle at 50% 0%, #080312 0%, #020106 60%, #000000 100%); }
-  
+
   body.lights-out .card-wrapper {
     background: linear-gradient(135deg, rgba(56,224,255,0.7), rgba(192,132,252,0.7), rgba(255,107,139,0.7));
     box-shadow: 0 0 50px rgba(56,224,255,0.15), inset 0 0 20px rgba(255,255,255,0.2);
   }
-  
-  body.lights-out .card { 
-    background: rgba(5, 3, 15, 0.92); 
-    box-shadow: inset 0 0 80px rgba(56, 224, 255, 0.05); 
+
+  body.lights-out .card {
+    background: rgba(5, 3, 15, 0.92);
+    box-shadow: inset 0 0 80px rgba(56, 224, 255, 0.05);
   }
-  
+
   body.lights-out h1 { text-shadow: 0 0 30px rgba(255,107,139,0.5), 0 0 60px rgba(192,132,252,0.3); }
 
   #skyCanvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
@@ -70,8 +77,9 @@
     position: relative; max-width: 440px; width: 100%; z-index: 10;
     transform-style: preserve-3d;
     animation: float 6s ease-in-out infinite;
+    margin: auto;
   }
-  
+
   .tilt-container:hover { animation-play-state: paused; }
 
   @keyframes float {
@@ -96,9 +104,9 @@
     transform: translateZ(30px);
   }
 
-  @keyframes popIn { 
-    0% { transform: scale(0.8) translateY(40px) rotateX(10deg); opacity: 0; } 
-    100% { transform: scale(1) translateY(0) rotateX(0deg); opacity: 1; } 
+  @keyframes popIn {
+    0% { transform: scale(0.8) translateY(40px) rotateX(10deg); opacity: 0; }
+    100% { transform: scale(1) translateY(0) rotateX(0deg); opacity: 1; }
   }
 
   .music-btn {
@@ -111,14 +119,14 @@
     transform: translateZ(40px);
   }
   .music-btn:hover { background: rgba(255,255,255,0.1); transform: translateZ(45px) scale(1.1); }
-  .music-btn.playing { 
-    background: var(--gold); color: var(--bg-deep); 
-    box-shadow: 0 0 30px rgba(255,207,84,0.4); animation: spin 4s linear infinite; 
+  .music-btn.playing {
+    background: var(--gold); color: var(--bg-deep);
+    box-shadow: 0 0 30px rgba(255,207,84,0.4); animation: spin 4s linear infinite;
   }
   @keyframes spin { 100% { transform: rotate(360deg); } }
 
   .eyebrow { font-family: 'Caveat', cursive; font-size: 1.8rem; color: var(--teal); margin-bottom: -6px; transform: translateZ(50px); }
-  
+
   h1 {
     font-family: 'Fredoka', sans-serif; font-size: clamp(2.6rem, 9vw, 3.4rem); font-weight: 700; line-height: 1.05;
     background: linear-gradient(100deg, var(--gold) 10%, var(--coral) 40%, var(--lavender) 60%, var(--teal) 90%);
@@ -129,6 +137,7 @@
   @keyframes shine { to { background-position: 300% center; } }
 
   .cake-box { width: 100%; height: 180px; display: flex; justify-content: center; align-items: center; cursor: pointer; transform: translateZ(50px); }
+  #cakeCanvas { max-width: 100%; height: auto; }
   .hint { font-size: 0.85rem; color: var(--muted); margin-bottom: 24px; letter-spacing: 1.5px; text-transform: uppercase; font-weight: 600; transform: translateZ(40px); }
 
   .btn-stack { display: flex; flex-direction: column; gap: 14px; transform: translateZ(45px); }
@@ -140,7 +149,7 @@
   }
   button::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(255,255,255,0.2) 0%, transparent 100%); opacity: 0; transition: opacity 0.3s; }
   button:hover::after { opacity: 1; }
-  
+
   .btn-celebrate { flex: 1.2; background: linear-gradient(135deg, var(--coral), #e11d48); color: white; box-shadow: 0 8px 25px rgba(225,29,72,0.3); border: 1px solid rgba(255,255,255,0.2); }
   .btn-blow { flex: 1; background: linear-gradient(135deg, var(--teal), #0d9488); color: #022c22; box-shadow: 0 8px 25px rgba(13,148,136,0.3); border: 1px solid rgba(255,255,255,0.3); }
   .btn-tacos { width: 100%; background: linear-gradient(135deg, #f59e0b, #b45309); color: #fff; box-shadow: 0 10px 30px rgba(217,119,6,0.3); font-size: 1.15rem; border: 1px solid rgba(255,255,255,0.2); text-shadow: 0 2px 4px rgba(0,0,0,0.2); }
@@ -149,25 +158,27 @@
 
   /* Scratch Card Voucher Modal */
   .taco-voucher {
-    position: fixed; inset: 0; background: rgba(0,0,0,0.85); 
+    position: fixed; inset: 0; background: rgba(0,0,0,0.85);
     backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
     z-index: 200; display: flex; justify-content: center; align-items: center; padding: 20px;
     opacity: 0; pointer-events: none; transition: opacity .5s cubic-bezier(0.4, 0, 0.2, 1);
-    
-    /* MAGIA PARA SAFARI: Evita el pull-to-refresh y el scroll elástico al rascar */
-    overscroll-behavior: none; 
+
+    /* Aquí SÍ mantenemos overflow controlado porque es el mini-juego de rascar */
+    overscroll-behavior: none;
     touch-action: none;
+    overflow-y: auto;
   }
   .taco-voucher.show { opacity: 1; pointer-events: auto; }
-  
+
   .voucher-card {
-    background: radial-gradient(circle at top right, #fffbeb, #fef3c7); border-radius: 32px; padding: 36px 24px; text-align: center; 
+    background: radial-gradient(circle at top right, #fffbeb, #fef3c7); border-radius: 32px; padding: 36px 24px; text-align: center;
     max-width: 360px; width: 100%; box-shadow: 0 40px 80px rgba(0,0,0,0.8);
     transform: scale(0.8) translateY(30px); transition: transform .6s cubic-bezier(.34,1.56,.64,1);
     position: relative; overflow: hidden; border: 2px solid rgba(255,255,255,0.5);
+    margin: auto;
   }
   .taco-voucher.show .voucher-card { transform: scale(1) translateY(0); }
-  
+
   .close-modal { position: absolute; top: 15px; right: 15px; width: 36px; height: 36px; border-radius: 50%; background: rgba(0,0,0,0.05); display: flex; justify-content: center; align-items: center; font-size: 1.2rem; cursor: pointer; border: none; color: #b45309; }
   .close-modal:hover { background: rgba(0,0,0,0.1); }
 
@@ -191,8 +202,34 @@
   .gift.open .gift-lid { transform: rotate(-105deg) translateY(-5px) translateX(-5px); }
   .gift-msg { margin-top: 20px; font-family: 'Caveat', cursive; font-size: 1.6rem; color: var(--gold); opacity: 0; max-height: 0; overflow: hidden; transition: all .8s cubic-bezier(.34,1.56,.64,1); padding: 0 15px; text-shadow: 0 2px 4px rgba(0,0,0,0.5); line-height: 1.2; }
   .gift-msg.show { opacity: 1; max-height: 200px; transform: translateY(0); }
-  
+
   .ribbon-v { position:absolute; left:50%; width:14px; height:100%; background:linear-gradient(to right, #fbbf24, #f59e0b); transform:translateX(-50%); box-shadow: 0 0 5px rgba(0,0,0,0.1); }
+
+  /* ============ FIX PRINCIPAL: MODO HORIZONTAL ============
+     En landscape el alto de pantalla es muy chico; aquí compactamos
+     todo para que quepa mejor y, si aun así no cabe, el body ya
+     puede hacer scroll (ver overflow-y: auto arriba). */
+  @media (orientation: landscape) and (max-height: 560px) {
+    body { align-items: flex-start; padding: 16px 16px 40px; }
+    .tilt-container { animation: none; } /* menos brinco vertical extra */
+    .card { padding: 22px 20px 18px; }
+    .eyebrow { font-size: 1.3rem; margin-bottom: -4px; }
+    h1 { font-size: clamp(1.6rem, 6vw, 2.2rem); margin-bottom: 8px; }
+    .cake-box { height: 120px; }
+    .hint { font-size: 0.75rem; margin-bottom: 14px; }
+    .btn-stack { gap: 10px; }
+    button { min-height: 44px; font-size: 0.95rem; border-radius: 14px; }
+    .gift-wrap { margin-top: 16px; }
+    .gift { width: 64px; height: 60px; }
+    .gift-msg { font-size: 1.3rem; margin-top: 12px; }
+    .music-btn { width: 40px; height: 40px; font-size: 1.15rem; top: 14px; right: 14px; }
+  }
+
+  @media (orientation: landscape) and (max-height: 400px) {
+    .cake-box { height: 90px; }
+    h1 { font-size: clamp(1.3rem, 5vw, 1.8rem); }
+    .gift-wrap { margin-top: 10px; }
+  }
 </style>
 </head>
 <body>
@@ -236,7 +273,7 @@
     <button class="close-modal" onclick="closeVoucher(event)">✕</button>
     <div style="font-size:3.5rem; margin-bottom: 5px; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));">🌮🎟️</div>
     <div style="font-family:'Fredoka'; font-size:1.6rem; color:#b45309; line-height: 1.1; margin-bottom: 5px;">VALE OFICIAL<br>POR TACOS</div>
-    
+
     <div class="scratch-container" id="scratchContainer">
       <div class="voucher-prize" id="voucherPrize">
         ¡GANASTE!<br><span style="font-size:1.1rem; color:#d97706;">1 Orden de tus favoritos<br>+ Refresco bien frío</span>
@@ -244,7 +281,7 @@
       </div>
       <canvas id="scratchCanvas"></canvas>
     </div>
-    
+
     <p style="font-size: 0.9rem; color: #92400e; font-weight: bold; margin-bottom: 15px;" id="scratchHint">Raspa con tu dedo para revelar tu regalo</p>
     <button style="background: linear-gradient(135deg, #d97706, #b45309); color:#fff; padding:16px 20px; font-size:1.1rem; border:none; border-radius:18px; font-weight:bold; width: 100%; display: none; box-shadow: 0 8px 20px rgba(217,119,6,0.4);" id="btnReclamar" onclick="tacoRain(event)">¡RECLAMAR AHORA! ✨</button>
   </div>
@@ -288,7 +325,7 @@ for(let i=0; i<120; i++) stars.push({ x: Math.random()*W, y: Math.random()*H, si
 function drawSky(){
   sctx.fillStyle = document.body.classList.contains('lights-out') ? '#04010a' : '#100c24';
   sctx.fillRect(0, 0, W, H);
-  
+
   stars.forEach(s => {
     s.alpha += s.speed; if(s.alpha > 1 || s.alpha < 0) s.speed *= -1;
     sctx.fillStyle = `rgba(255, 214, 107, ${Math.max(0, s.alpha)})`;
@@ -312,17 +349,17 @@ function drawCake(){
   ctx.clearRect(0,0,280,200);
   frame += 0.05;
   const bounce = Math.sin(frame) * 1.5;
-  
+
   ctx.fillStyle = 'rgba(0,0,0,0.3)'; ctx.beginPath(); ctx.ellipse(140, 185 + bounce, 110, 10, 0, 0, Math.PI*2); ctx.fill();
   ctx.fillStyle = 'rgba(255,255,255,0.15)'; ctx.beginPath(); ctx.ellipse(140, 180 + bounce, 115, 12, 0, 0, Math.PI*2); ctx.fill();
   ctx.strokeStyle = 'rgba(255,255,255,0.3)'; ctx.lineWidth = 2; ctx.stroke();
-  
+
   ctx.fillStyle = '#2a2456'; ctx.beginPath(); ctx.ellipse(140, 175 + bounce, 100, 14, 0, 0, Math.PI*2); ctx.fill();
   ctx.fillStyle = '#ff6b8b'; ctx.beginPath(); ctx.roundRect(50, 120 + bounce, 180, 55, [16]); ctx.fill();
-  
+
   ctx.fillStyle = '#c084fc'; ctx.beginPath(); ctx.roundRect(70, 75 + bounce, 140, 50, [14]); ctx.fill();
   ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.roundRect(70, 75 + bounce, 140, 18, [12]); ctx.fill();
-  
+
   sprinkles.forEach(sp => {
     ctx.fillStyle = sp.c; ctx.beginPath(); ctx.arc(sp.x, sp.y + bounce, 2, 0, Math.PI*2); ctx.fill();
   });
@@ -330,16 +367,16 @@ function drawCake(){
   [100, 140, 180].forEach((x, idx) => {
     ctx.fillStyle = (idx%2===0) ? '#51e5ff' : '#ffd66b';
     ctx.fillRect(x-4, 45 + bounce, 8, 30);
-    
+
     if(candlesLit){
       const fl = Math.sin(frame*5 + idx)*1.5;
       const grad = ctx.createRadialGradient(x, 35 + bounce, 0, x, 35 + bounce, 30 + fl*5);
       grad.addColorStop(0, 'rgba(255, 214, 107, 0.4)');
       grad.addColorStop(1, 'rgba(255, 214, 107, 0)');
       ctx.fillStyle = grad; ctx.beginPath(); ctx.arc(x, 35 + bounce, 30 + fl*5, 0, Math.PI*2); ctx.fill();
-      
+
       ctx.fillStyle = '#ff9f43'; ctx.beginPath(); ctx.ellipse(x, 35 + bounce + (fl*0.3), 5, 8+fl, 0, 0, Math.PI*2); ctx.fill();
-      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.ellipse(x, 37 + bounce, 2.5, 4, 0, 0, Math.PI*2); ctx.fill(); 
+      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.ellipse(x, 37 + bounce, 2.5, 4, 0, 0, Math.PI*2); ctx.fill();
     } else {
       ctx.fillStyle = '#333'; ctx.beginPath(); ctx.ellipse(x, 42 + bounce, 2, 4, 0, 0, Math.PI*2); ctx.fill();
     }
@@ -362,7 +399,7 @@ function soplar(e){
   if(e) e.stopPropagation();
   if(!candlesLit) return;
   candlesLit = false; document.body.classList.add('lights-out');
-  
+
   [100, 140, 180].forEach(x => {
     for(let i=0; i<12; i++) {
       smokeParticles.push({
@@ -377,9 +414,9 @@ function soplar(e){
 
 /* ============ AUDIO REACTIVO ============ */
 let audioCtx = null, isPlaying = false, synthTimer = null;
-function initAudio() { 
-  if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)(); 
-  if(audioCtx.state==='suspended') audioCtx.resume(); 
+function initAudio() {
+  if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if(audioCtx.state==='suspended') audioCtx.resume();
 }
 function playSynth(f, type, dur, vol) {
   if(!audioCtx) return;
@@ -394,12 +431,12 @@ function playSynth(f, type, dur, vol) {
 function playKick() {
   if(!audioCtx) return;
   const o = audioCtx.createOscillator(), g = audioCtx.createGain();
-  o.frequency.setValueAtTime(150, audioCtx.currentTime); 
+  o.frequency.setValueAtTime(150, audioCtx.currentTime);
   o.frequency.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.4);
-  g.gain.setValueAtTime(0.8, audioCtx.currentTime); 
+  g.gain.setValueAtTime(0.8, audioCtx.currentTime);
   g.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.4);
   o.connect(g); g.connect(audioCtx.destination); o.start(); o.stop(audioCtx.currentTime + 0.4);
-  
+
   const card = document.querySelector('.card');
   card.style.transform = "scale(1.02) translateZ(35px)";
   setTimeout(() => { if(card) card.style.transform = "scale(1) translateZ(30px)"; }, 100);
@@ -414,9 +451,9 @@ function toggleMusic(e) {
   function loop() {
     if(!isPlaying) return;
     const n = melody[step % melody.length];
-    playSynth(n.f, 'square', n.d, 0.08); 
+    playSynth(n.f, 'square', n.d, 0.08);
     if(step % 2 === 0) playKick();
-    if(step % 4 === 2) playSynth(130.8, 'triangle', 0.4, 0.15); 
+    if(step % 4 === 2) playSynth(130.8, 'triangle', 0.4, 0.15);
     step++;
     synthTimer = setTimeout(loop, n.d * 1000 + 50);
   }
@@ -434,20 +471,20 @@ function initScratchCard() {
   const gradient = sCtx.createLinearGradient(0, 0, scratchCanvas.width, scratchCanvas.height);
   gradient.addColorStop(0, '#fbbf24'); gradient.addColorStop(0.5, '#f59e0b'); gradient.addColorStop(1, '#d97706');
   sCtx.fillStyle = gradient; sCtx.fillRect(0, 0, scratchCanvas.width, scratchCanvas.height);
-  
+
   sCtx.fillStyle = 'rgba(255,255,255,0.1)';
   for(let i=0; i<100; i++) {
     sCtx.beginPath(); sCtx.arc(Math.random()*scratchCanvas.width, Math.random()*scratchCanvas.height, Math.random()*5, 0, Math.PI*2); sCtx.fill();
   }
-  
+
   sCtx.fillStyle = 'rgba(255,255,255,0.8)'; sCtx.font = 'bold 26px Outfit';
   sCtx.textAlign = 'center'; sCtx.textBaseline = 'middle';
   sCtx.shadowColor = 'rgba(0,0,0,0.3)'; sCtx.shadowBlur = 4;
   sCtx.fillText('RASCA AQUÍ 🪙', scratchCanvas.width/2, scratchCanvas.height/2);
-  
+
   sCtx.globalCompositeOperation = 'destination-out';
   sCtx.shadowBlur = 0;
-  
+
   isUnlocked = false;
   document.getElementById('btnReclamar').style.display = 'none';
   document.getElementById('scratchHint').style.display = 'block';
@@ -458,9 +495,9 @@ function initScratchCard() {
 
 function checkScratchPercentage() {
   const pixels = sCtx.getImageData(0, 0, scratchCanvas.width, scratchCanvas.height).data;
-  let cleared = 0, total = pixels.length / 4; 
+  let cleared = 0, total = pixels.length / 4;
   for(let i = 0; i < pixels.length; i += 16) {
-    if(pixels[i+3] === 0) cleared++; 
+    if(pixels[i+3] === 0) cleared++;
   }
   if ((cleared / (total/4)) > 0.45) revealVoucher();
 }
@@ -490,42 +527,42 @@ function scratch(e) {
 
 // === EVENTOS PARA MOUSE (PC/Mac) ===
 scratchCanvas.addEventListener('mousedown', (e) => { isDragging = true; scratch(e); });
-scratchCanvas.addEventListener('mousemove', (e) => { 
+scratchCanvas.addEventListener('mousemove', (e) => {
   if (isDragging) { scratch(e); if(Math.random() > 0.8) checkScratchPercentage(); }
 });
-window.addEventListener('mouseup', () => { 
+window.addEventListener('mouseup', () => {
   if(isDragging && !isUnlocked) checkScratchPercentage();
-  isDragging = false; 
+  isDragging = false;
 });
 
 // === EVENTOS NATIVOS PARA iPHONE / iPAD (Touch) ===
-scratchCanvas.addEventListener('touchstart', (e) => { 
-  e.preventDefault(); 
-  isDragging = true; 
-  scratch(e); 
+scratchCanvas.addEventListener('touchstart', (e) => {
+  e.preventDefault();
+  isDragging = true;
+  scratch(e);
 }, { passive: false });
 
-scratchCanvas.addEventListener('touchmove', (e) => { 
-  e.preventDefault(); 
+scratchCanvas.addEventListener('touchmove', (e) => {
+  e.preventDefault();
   if (isDragging) { scratch(e); if(Math.random() > 0.8) checkScratchPercentage(); }
 }, { passive: false });
 
-scratchCanvas.addEventListener('touchend', (e) => { 
+scratchCanvas.addEventListener('touchend', (e) => {
   e.preventDefault();
   if(isDragging && !isUnlocked) checkScratchPercentage();
-  isDragging = false; 
+  isDragging = false;
 }, { passive: false });
 
 /* ============ UI CONTROLS ============ */
-function openVoucher(e){ 
-  if(e) e.stopPropagation(); 
+function openVoucher(e){
+  if(e) e.stopPropagation();
   const modal = document.getElementById('tacoModal');
   modal.style.opacity = '1';
-  modal.classList.add('show'); 
-  setTimeout(initScratchCard, 300); 
+  modal.classList.add('show');
+  setTimeout(initScratchCard, 300);
 }
 
-function closeVoucher(e){ 
+function closeVoucher(e){
   if(e) { e.stopPropagation(); if(e.target.id === 'scratchCanvas') return; }
   const modal = document.getElementById('tacoModal');
   modal.style.opacity = '0';
@@ -538,10 +575,10 @@ function tacoRain(e) {
   if (e) e.stopPropagation();
   if (isProcessingClaim) return;
   isProcessingClaim = true;
-  
+
   const btn = document.getElementById('btnReclamar');
   btn.innerHTML = "¡Preparando orden... 🛵💨!";
-  btn.style.background = "linear-gradient(135deg, #10b981, #059669)"; 
+  btn.style.background = "linear-gradient(135deg, #10b981, #059669)";
   btn.disabled = true;
 
   const taco = confetti.shapeFromText({ text: '🌮', scalar: 3 });
@@ -564,9 +601,9 @@ function tacoRain(e) {
   }());
 }
 
-function celebrar(e){ 
-  if(e) e.stopPropagation(); 
-  confetti({ particleCount: 150, spread: 120, origin: { y: 0.6 }, colors: ['#ffcf54', '#ff6b8b', '#38e0ff', '#c084fc'] }); 
+function celebrar(e){
+  if(e) e.stopPropagation();
+  confetti({ particleCount: 150, spread: 120, origin: { y: 0.6 }, colors: ['#ffcf54', '#ff6b8b', '#38e0ff', '#c084fc'] });
 }
 
 function abrirRegalo(){
