@@ -25,8 +25,6 @@
 
   * { box-sizing: border-box; margin: 0; padding: 0; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 
-  /* ALTURA REAL EN SAFARI: ya no fijamos "height", sólo "min-height",
-     para que el contenido pueda crecer y hacer scroll si no cabe */
   html {
     min-height: 100%;
   }
@@ -36,15 +34,12 @@
     color: var(--ink);
     font-family: 'Outfit', sans-serif;
 
-    /* Altura dinámica para iOS, pero permitiendo crecer */
     min-height: 100dvh;
     min-height: -webkit-fill-available;
 
     display: flex; justify-content: center; align-items: center;
     padding: 24px 16px;
 
-    /* FIX: en vez de overflow:hidden (que recortaba el contenido en
-       horizontal), permitimos scroll vertical cuando no cabe */
     overflow-x: hidden;
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
@@ -156,14 +151,11 @@
   button:hover { transform: translateY(-3px); }
   button:active:not(:disabled) { transform: scale(0.95); }
 
-  /* Scratch Card Voucher Modal */
   .taco-voucher {
     position: fixed; inset: 0; background: rgba(0,0,0,0.85);
     backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
     z-index: 200; display: flex; justify-content: center; align-items: center; padding: 20px;
     opacity: 0; pointer-events: none; transition: opacity .5s cubic-bezier(0.4, 0, 0.2, 1);
-
-    /* Aquí SÍ mantenemos overflow controlado porque es el mini-juego de rascar */
     overscroll-behavior: none;
     touch-action: none;
     overflow-y: auto;
@@ -193,7 +185,6 @@
   .voucher-prize.revealed { transform: scale(1); opacity: 1; }
   .voucher-code { background: #d97706; color: white; padding: 8px 16px; border-radius: 12px; font-family: monospace; font-size: 1.4rem; margin-top: 12px; box-shadow: inset 0 2px 5px rgba(0,0,0,0.2); letter-spacing: 2px;}
 
-  /* Regalo */
   .gift-wrap { margin-top: 30px; display: flex; flex-direction: column; align-items: center; transform: translateZ(55px); cursor: pointer; }
   .gift { width: 85px; height: 80px; position: relative; transition: transform 0.3s cubic-bezier(.175,.885,.32,1.275); }
   .gift:hover { transform: scale(1.1) rotate(5deg); }
@@ -205,13 +196,9 @@
 
   .ribbon-v { position:absolute; left:50%; width:14px; height:100%; background:linear-gradient(to right, #fbbf24, #f59e0b); transform:translateX(-50%); box-shadow: 0 0 5px rgba(0,0,0,0.1); }
 
-  /* ============ FIX PRINCIPAL: MODO HORIZONTAL ============
-     En landscape el alto de pantalla es muy chico; aquí compactamos
-     todo para que quepa mejor y, si aun así no cabe, el body ya
-     puede hacer scroll (ver overflow-y: auto arriba). */
   @media (orientation: landscape) and (max-height: 560px) {
     body { align-items: flex-start; padding: 16px 16px 40px; }
-    .tilt-container { animation: none; } /* menos brinco vertical extra */
+    .tilt-container { animation: none; }
     .card { padding: 22px 20px 18px; }
     .eyebrow { font-size: 1.3rem; margin-bottom: -4px; }
     h1 { font-size: clamp(1.6rem, 6vw, 2.2rem); margin-bottom: 8px; }
@@ -233,6 +220,11 @@
 </style>
 </head>
 <body>
+
+<!-- AQUÍ SE AGREGA TU CANCIÓN (Asegúrate de cambiar "cancion.mp3" por el nombre real de tu archivo) -->
+<audio id="bgMusic" loop preload="auto">
+  <source src="cancion.mp3" type="audio/mpeg">
+</audio>
 
 <canvas id="skyCanvas"></canvas>
 
@@ -288,6 +280,45 @@
 </div>
 
 <script>
+/* ============ REPRODUCTOR DE AUDIO OPTIMIZADO PARA MÓVILES ============ */
+const bgMusic = document.getElementById('bgMusic');
+const musicBtn = document.getElementById('musicBtn');
+let isMusicPlaying = false;
+
+// Función para manejar el botón de Play/Pause manual
+function toggleMusic(e) {
+  if (e) e.stopPropagation();
+  if (isMusicPlaying) {
+    bgMusic.pause();
+    isMusicPlaying = false;
+    musicBtn.classList.remove('playing');
+  } else {
+    bgMusic.play().then(() => {
+      isMusicPlaying = true;
+      musicBtn.classList.add('playing');
+    }).catch(console.error);
+  }
+}
+
+// Iniciar automáticamente en el primer toque (Fix para Safari/Chrome móvil)
+function startAudioOnFirstTouch() {
+  if (!isMusicPlaying) {
+    bgMusic.play().then(() => {
+      isMusicPlaying = true;
+      musicBtn.classList.add('playing');
+      // Removemos los eventos para que no intente ejecutarlo en cada toque
+      document.removeEventListener('click', startAudioOnFirstTouch);
+      document.removeEventListener('touchstart', startAudioOnFirstTouch);
+    }).catch(err => {
+      // Ignorar errores silenciados por el navegador si aún no se permite el autoplay
+    });
+  }
+}
+
+document.addEventListener('click', startAudioOnFirstTouch);
+document.addEventListener('touchstart', startAudioOnFirstTouch);
+
+
 /* ============ LERP 3D TILT EFFECT (SUAVE) ============ */
 const tiltBox = document.getElementById('tiltBox');
 let mouseX = 0, mouseY = 0;
@@ -412,53 +443,6 @@ function soplar(e){
   confetti({ particleCount: 100, spread: 100, origin: { y: 0.5 }, colors: ['#38e0ff', '#c084fc', '#fff'] });
 }
 
-/* ============ AUDIO REACTIVO ============ */
-let audioCtx = null, isPlaying = false, synthTimer = null;
-function initAudio() {
-  if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-  if(audioCtx.state==='suspended') audioCtx.resume();
-}
-function playSynth(f, type, dur, vol) {
-  if(!audioCtx) return;
-  const o = audioCtx.createOscillator(), g = audioCtx.createGain();
-  o.type = type; o.frequency.value = f;
-  g.gain.setValueAtTime(0, audioCtx.currentTime);
-  g.gain.linearRampToValueAtTime(vol, audioCtx.currentTime + 0.05);
-  g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur - 0.05);
-  o.connect(g); g.connect(audioCtx.destination);
-  o.start(); o.stop(audioCtx.currentTime + dur);
-}
-function playKick() {
-  if(!audioCtx) return;
-  const o = audioCtx.createOscillator(), g = audioCtx.createGain();
-  o.frequency.setValueAtTime(150, audioCtx.currentTime);
-  o.frequency.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.4);
-  g.gain.setValueAtTime(0.8, audioCtx.currentTime);
-  g.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.4);
-  o.connect(g); g.connect(audioCtx.destination); o.start(); o.stop(audioCtx.currentTime + 0.4);
-
-  const card = document.querySelector('.card');
-  card.style.transform = "scale(1.02) translateZ(35px)";
-  setTimeout(() => { if(card) card.style.transform = "scale(1) translateZ(30px)"; }, 100);
-}
-const melody = [ {f:261.6,d:0.3},{f:261.6,d:0.3},{f:293.6,d:0.6},{f:261.6,d:0.6},{f:349.2,d:0.6},{f:329.6,d:1.0} ];
-function toggleMusic(e) {
-  if(e) e.stopPropagation(); initAudio();
-  const btn = document.getElementById('musicBtn');
-  if(isPlaying) { isPlaying = false; btn.classList.remove('playing'); clearTimeout(synthTimer); return; }
-  isPlaying = true; btn.classList.add('playing');
-  let step = 0;
-  function loop() {
-    if(!isPlaying) return;
-    const n = melody[step % melody.length];
-    playSynth(n.f, 'square', n.d, 0.08);
-    if(step % 2 === 0) playKick();
-    if(step % 4 === 2) playSynth(130.8, 'triangle', 0.4, 0.15);
-    step++;
-    synthTimer = setTimeout(loop, n.d * 1000 + 50);
-  }
-  loop();
-}
 
 /* ============ SCRATCH CARD (IPHONE PROOF) ============ */
 const scratchCanvas = document.getElementById('scratchCanvas');
@@ -525,7 +509,6 @@ function scratch(e) {
   sCtx.beginPath(); sCtx.arc(pos.x, pos.y, 25, 0, Math.PI * 2); sCtx.fill();
 }
 
-// === EVENTOS PARA MOUSE (PC/Mac) ===
 scratchCanvas.addEventListener('mousedown', (e) => { isDragging = true; scratch(e); });
 scratchCanvas.addEventListener('mousemove', (e) => {
   if (isDragging) { scratch(e); if(Math.random() > 0.8) checkScratchPercentage(); }
@@ -535,7 +518,6 @@ window.addEventListener('mouseup', () => {
   isDragging = false;
 });
 
-// === EVENTOS NATIVOS PARA iPHONE / iPAD (Touch) ===
 scratchCanvas.addEventListener('touchstart', (e) => {
   e.preventDefault();
   isDragging = true;
