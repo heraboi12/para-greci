@@ -5,12 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
 <title>¡Feliz Cumpleaños, Greci! 🎂✨</title>
 <meta name="theme-color" content="#0f0c29">
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Outfit:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
-
 <style>
   :root {
     --bg-deep: #05050a;
@@ -22,66 +20,49 @@
     --ink: #f8fafc;
     --muted: #94a3b8;
   }
-
   * { box-sizing: border-box; margin: 0; padding: 0; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
-
   html {
     min-height: 100%;
   }
-
   body {
     background: radial-gradient(circle at 50% 0%, #2e1a47 0%, var(--bg-mid) 40%, var(--bg-deep) 100%);
     color: var(--ink);
     font-family: 'Outfit', sans-serif;
-
     min-height: 100dvh;
     min-height: -webkit-fill-available;
-
     display: flex; justify-content: center; align-items: center;
     padding: 24px 16px;
-
     overflow-x: hidden;
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
     overscroll-behavior-y: contain;
-
     perspective: 1200px;
     transition: background 2s cubic-bezier(0.4, 0, 0.2, 1);
-
     -webkit-user-select: none;
     user-select: none;
   }
-
   body.lights-out { background: radial-gradient(circle at 50% 0%, #080312 0%, #020106 60%, #000000 100%); }
-
   body.lights-out .card-wrapper {
     background: linear-gradient(135deg, rgba(56,224,255,0.7), rgba(192,132,252,0.7), rgba(255,107,139,0.7));
     box-shadow: 0 0 50px rgba(56,224,255,0.15), inset 0 0 20px rgba(255,255,255,0.2);
   }
-
   body.lights-out .card {
     background: rgba(5, 3, 15, 0.92);
     box-shadow: inset 0 0 80px rgba(56, 224, 255, 0.05);
   }
-
   body.lights-out h1 { text-shadow: 0 0 30px rgba(255,107,139,0.5), 0 0 60px rgba(192,132,252,0.3); }
-
   #skyCanvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
-
   .tilt-container {
     position: relative; max-width: 440px; width: 100%; z-index: 10;
     transform-style: preserve-3d;
     animation: float 6s ease-in-out infinite;
     margin: auto;
   }
-
   .tilt-container:hover { animation-play-state: paused; }
-
   @keyframes float {
     0%, 100% { transform: translateY(0) rotateX(2deg) rotateY(-2deg); }
     50% { transform: translateY(-15px) rotateX(-2deg) rotateY(2deg); }
   }
-
   .card-wrapper {
     border-radius: 36px; padding: 4px;
     background: linear-gradient(135deg, rgba(255,207,84,0.6), rgba(255,107,139,0.4), rgba(56,224,255,0.6));
@@ -89,7 +70,6 @@
     animation: popIn 1s cubic-bezier(.175,.885,.32,1.275) forwards;
     transform-style: preserve-3d;
   }
-
   .card {
     background: rgba(19, 15, 43, 0.7);
     backdrop-filter: blur(30px); -webkit-backdrop-filter: blur(30px);
@@ -98,12 +78,10 @@
     transition: background 2s ease, box-shadow 2s ease;
     transform: translateZ(30px);
   }
-
   @keyframes popIn {
     0% { transform: scale(0.8) translateY(40px) rotateX(10deg); opacity: 0; }
     100% { transform: scale(1) translateY(0) rotateX(0deg); opacity: 1; }
   }
-
   .music-btn {
     position: absolute; top: 20px; right: 20px;
     background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.15);
@@ -119,9 +97,7 @@
     box-shadow: 0 0 30px rgba(255,207,84,0.4); animation: spin 4s linear infinite;
   }
   @keyframes spin { 100% { transform: rotate(360deg); } }
-
   .eyebrow { font-family: 'Caveat', cursive; font-size: 1.8rem; color: var(--teal); margin-bottom: -6px; transform: translateZ(50px); }
-
   h1 {
     font-family: 'Fredoka', sans-serif; font-size: clamp(2.6rem, 9vw, 3.4rem); font-weight: 700; line-height: 1.05;
     background: linear-gradient(100deg, var(--gold) 10%, var(--coral) 40%, var(--lavender) 60%, var(--teal) 90%);
@@ -130,11 +106,9 @@
     transform: translateZ(60px);
   }
   @keyframes shine { to { background-position: 300% center; } }
-
   .cake-box { width: 100%; height: 180px; display: flex; justify-content: center; align-items: center; cursor: pointer; transform: translateZ(50px); }
   #cakeCanvas { max-width: 100%; height: auto; }
   .hint { font-size: 0.85rem; color: var(--muted); margin-bottom: 24px; letter-spacing: 1.5px; text-transform: uppercase; font-weight: 600; transform: translateZ(40px); }
-
   .btn-stack { display: flex; flex-direction: column; gap: 14px; transform: translateZ(45px); }
   .btn-row { display: flex; gap: 14px; }
   button {
@@ -144,13 +118,11 @@
   }
   button::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(255,255,255,0.2) 0%, transparent 100%); opacity: 0; transition: opacity 0.3s; }
   button:hover::after { opacity: 1; }
-
   .btn-celebrate { flex: 1.2; background: linear-gradient(135deg, var(--coral), #e11d48); color: white; box-shadow: 0 8px 25px rgba(225,29,72,0.3); border: 1px solid rgba(255,255,255,0.2); }
   .btn-blow { flex: 1; background: linear-gradient(135deg, var(--teal), #0d9488); color: #022c22; box-shadow: 0 8px 25px rgba(13,148,136,0.3); border: 1px solid rgba(255,255,255,0.3); }
   .btn-tacos { width: 100%; background: linear-gradient(135deg, #f59e0b, #b45309); color: #fff; box-shadow: 0 10px 30px rgba(217,119,6,0.3); font-size: 1.15rem; border: 1px solid rgba(255,255,255,0.2); text-shadow: 0 2px 4px rgba(0,0,0,0.2); }
   button:hover { transform: translateY(-3px); }
   button:active:not(:disabled) { transform: scale(0.95); }
-
   .taco-voucher {
     position: fixed; inset: 0; background: rgba(0,0,0,0.85);
     backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
@@ -161,7 +133,6 @@
     overflow-y: auto;
   }
   .taco-voucher.show { opacity: 1; pointer-events: auto; }
-
   .voucher-card {
     background: radial-gradient(circle at top right, #fffbeb, #fef3c7); border-radius: 32px; padding: 36px 24px; text-align: center;
     max-width: 360px; width: 100%; box-shadow: 0 40px 80px rgba(0,0,0,0.8);
@@ -170,10 +141,8 @@
     margin: auto;
   }
   .taco-voucher.show .voucher-card { transform: scale(1) translateY(0); }
-
   .close-modal { position: absolute; top: 15px; right: 15px; width: 36px; height: 36px; border-radius: 50%; background: rgba(0,0,0,0.05); display: flex; justify-content: center; align-items: center; font-size: 1.2rem; cursor: pointer; border: none; color: #b45309; }
   .close-modal:hover { background: rgba(0,0,0,0.1); }
-
   .scratch-container {
     position: relative; width: 100%; height: 210px; margin: 20px 0; border-radius: 20px; overflow: hidden;
     background: repeating-linear-gradient(45deg, #fef3c7, #fef3c7 10px, #fffbeb 10px, #fffbeb 20px);
@@ -184,7 +153,6 @@
   .voucher-prize { font-size: 1.3rem; color: #92400e; font-weight: 800; font-family: 'Fredoka'; z-index: 1; padding: 10px; transform: scale(0.9); opacity: 0; transition: all 0.5s cubic-bezier(.34,1.56,.64,1); }
   .voucher-prize.revealed { transform: scale(1); opacity: 1; }
   .voucher-code { background: #d97706; color: white; padding: 8px 16px; border-radius: 12px; font-family: monospace; font-size: 1.4rem; margin-top: 12px; box-shadow: inset 0 2px 5px rgba(0,0,0,0.2); letter-spacing: 2px;}
-
   .gift-wrap { margin-top: 30px; display: flex; flex-direction: column; align-items: center; transform: translateZ(55px); cursor: pointer; }
   .gift { width: 85px; height: 80px; position: relative; transition: transform 0.3s cubic-bezier(.175,.885,.32,1.275); }
   .gift:hover { transform: scale(1.1) rotate(5deg); }
@@ -193,9 +161,7 @@
   .gift.open .gift-lid { transform: rotate(-105deg) translateY(-5px) translateX(-5px); }
   .gift-msg { margin-top: 20px; font-family: 'Caveat', cursive; font-size: 1.6rem; color: var(--gold); opacity: 0; max-height: 0; overflow: hidden; transition: all .8s cubic-bezier(.34,1.56,.64,1); padding: 0 15px; text-shadow: 0 2px 4px rgba(0,0,0,0.5); line-height: 1.2; }
   .gift-msg.show { opacity: 1; max-height: 200px; transform: translateY(0); }
-
   .ribbon-v { position:absolute; left:50%; width:14px; height:100%; background:linear-gradient(to right, #fbbf24, #f59e0b); transform:translateX(-50%); box-shadow: 0 0 5px rgba(0,0,0,0.1); }
-
   @media (orientation: landscape) and (max-height: 560px) {
     body { align-items: flex-start; padding: 16px 16px 40px; }
     .tilt-container { animation: none; }
@@ -211,22 +177,30 @@
     .gift-msg { font-size: 1.3rem; margin-top: 12px; }
     .music-btn { width: 40px; height: 40px; font-size: 1.15rem; top: 14px; right: 14px; }
   }
-
   @media (orientation: landscape) and (max-height: 400px) {
     .cake-box { height: 90px; }
     h1 { font-size: clamp(1.3rem, 5vw, 1.8rem); }
     .gift-wrap { margin-top: 10px; }
   }
+  /* Toast discreto que invita a tocar para activar el audio en iOS/Android */
+  .music-toast {
+    position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(20px);
+    background: rgba(19,15,43,0.92); border: 1px solid rgba(255,207,84,0.4);
+    color: var(--gold); font-size: 0.85rem; font-weight: 600;
+    padding: 10px 18px; border-radius: 999px; z-index: 250;
+    opacity: 0; pointer-events: none; transition: all .5s cubic-bezier(.34,1.56,.64,1);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  }
+  .music-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 </style>
 </head>
 <body>
+<canvas id="skyCanvas"></canvas>
 
-<!-- AQUÍ SE AGREGA TU CANCIÓN (Asegúrate de cambiar "cancion.mp3" por el nombre real de tu archivo) -->
-<audio id="bgMusic" loop preload="auto">
+<!-- Música de fondo real -->
+<audio id="bgMusic" loop preload="auto" playsinline webkit-playsinline>
   <source src="cancion.mp3" type="audio/mpeg">
 </audio>
-
-<canvas id="skyCanvas"></canvas>
 
 <div class="tilt-container" id="tiltBox">
   <div class="card-wrapper" id="cardWrapper">
@@ -234,12 +208,10 @@
       <div class="music-btn" id="musicBtn" onclick="toggleMusic(event)" aria-label="Reproducir música">🎵</div>
       <div class="eyebrow">hoy celebramos a</div>
       <h1>¡FELIZ CUMPLE,<br>GRECI!</h1>
-
       <div class="cake-box" onclick="soplar(event)">
         <canvas id="cakeCanvas" width="280" height="200"></canvas>
       </div>
       <div class="hint">✨ toca el pastel para apagar las velas ✨</div>
-
       <div class="btn-stack">
         <div class="btn-row">
           <button class="btn-celebrate" onclick="celebrar(event)">🎉 ¡Festejar!</button>
@@ -247,7 +219,6 @@
         </div>
         <button class="btn-tacos" onclick="openVoucher(event)">🌮 Canjear Vale por Tacos 🌮</button>
       </div>
-
       <div class="gift-wrap" onclick="abrirRegalo()">
         <div class="gift" id="giftBox">
           <div class="gift-lid"><div class="ribbon-v"></div></div>
@@ -259,13 +230,14 @@
   </div>
 </div>
 
+<div class="music-toast" id="musicToast">🎵 Toca la pantalla para activar la música</div>
+
 <!-- Modal Scratch Card -->
 <div class="taco-voucher" id="tacoModal" onclick="closeVoucher(event)">
   <div class="voucher-card" onclick="event.stopPropagation()">
     <button class="close-modal" onclick="closeVoucher(event)">✕</button>
     <div style="font-size:3.5rem; margin-bottom: 5px; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));">🌮🎟️</div>
     <div style="font-family:'Fredoka'; font-size:1.6rem; color:#b45309; line-height: 1.1; margin-bottom: 5px;">VALE OFICIAL<br>POR TACOS</div>
-
     <div class="scratch-container" id="scratchContainer">
       <div class="voucher-prize" id="voucherPrize">
         ¡GANASTE!<br><span style="font-size:1.1rem; color:#d97706;">1 Orden de tus favoritos<br>+ Refresco bien frío</span>
@@ -273,57 +245,15 @@
       </div>
       <canvas id="scratchCanvas"></canvas>
     </div>
-
     <p style="font-size: 0.9rem; color: #92400e; font-weight: bold; margin-bottom: 15px;" id="scratchHint">Raspa con tu dedo para revelar tu regalo</p>
     <button style="background: linear-gradient(135deg, #d97706, #b45309); color:#fff; padding:16px 20px; font-size:1.1rem; border:none; border-radius:18px; font-weight:bold; width: 100%; display: none; box-shadow: 0 8px 20px rgba(217,119,6,0.4);" id="btnReclamar" onclick="tacoRain(event)">¡RECLAMAR AHORA! ✨</button>
   </div>
 </div>
-
 <script>
-/* ============ REPRODUCTOR DE AUDIO OPTIMIZADO PARA MÓVILES ============ */
-const bgMusic = document.getElementById('bgMusic');
-const musicBtn = document.getElementById('musicBtn');
-let isMusicPlaying = false;
-
-// Función para manejar el botón de Play/Pause manual
-function toggleMusic(e) {
-  if (e) e.stopPropagation();
-  if (isMusicPlaying) {
-    bgMusic.pause();
-    isMusicPlaying = false;
-    musicBtn.classList.remove('playing');
-  } else {
-    bgMusic.play().then(() => {
-      isMusicPlaying = true;
-      musicBtn.classList.add('playing');
-    }).catch(console.error);
-  }
-}
-
-// Iniciar automáticamente en el primer toque (Fix para Safari/Chrome móvil)
-function startAudioOnFirstTouch() {
-  if (!isMusicPlaying) {
-    bgMusic.play().then(() => {
-      isMusicPlaying = true;
-      musicBtn.classList.add('playing');
-      // Removemos los eventos para que no intente ejecutarlo en cada toque
-      document.removeEventListener('click', startAudioOnFirstTouch);
-      document.removeEventListener('touchstart', startAudioOnFirstTouch);
-    }).catch(err => {
-      // Ignorar errores silenciados por el navegador si aún no se permite el autoplay
-    });
-  }
-}
-
-document.addEventListener('click', startAudioOnFirstTouch);
-document.addEventListener('touchstart', startAudioOnFirstTouch);
-
-
 /* ============ LERP 3D TILT EFFECT (SUAVE) ============ */
 const tiltBox = document.getElementById('tiltBox');
 let mouseX = 0, mouseY = 0;
 let currentX = 0, currentY = 0;
-
 function handleMove(e) {
   const rect = tiltBox.getBoundingClientRect();
   const x = (e.clientX - rect.left - rect.width / 2) / (rect.width / 2);
@@ -331,32 +261,25 @@ function handleMove(e) {
   mouseX = x * 10;
   mouseY = y * 10;
 }
-
 function animateTilt() {
   currentX += (mouseX - currentX) * 0.1;
   currentY += (mouseY - currentY) * 0.1;
   tiltBox.style.transform = `rotateX(${-currentY}deg) rotateY(${currentX}deg)`;
   requestAnimationFrame(animateTilt);
 }
-
 window.addEventListener('pointermove', handleMove);
 window.addEventListener('pointerout', () => { mouseX = 0; mouseY = 0; });
 animateTilt();
-
 /* ============ ESTRELLAS DE FONDO ============ */
 const sky = document.getElementById('skyCanvas');
 const sctx = sky.getContext('2d', { alpha: false });
 let W, H, stars = [];
-
 function resizeSky(){ W = sky.width = window.innerWidth; H = sky.height = window.innerHeight; }
 window.addEventListener('resize', resizeSky); resizeSky();
-
 for(let i=0; i<120; i++) stars.push({ x: Math.random()*W, y: Math.random()*H, size: Math.random()*2, alpha: Math.random(), speed: 0.005 + Math.random()*0.015 });
-
 function drawSky(){
   sctx.fillStyle = document.body.classList.contains('lights-out') ? '#04010a' : '#100c24';
   sctx.fillRect(0, 0, W, H);
-
   stars.forEach(s => {
     s.alpha += s.speed; if(s.alpha > 1 || s.alpha < 0) s.speed *= -1;
     sctx.fillStyle = `rgba(255, 214, 107, ${Math.max(0, s.alpha)})`;
@@ -365,7 +288,6 @@ function drawSky(){
   requestAnimationFrame(drawSky);
 }
 drawSky();
-
 /* ============ PASTEL MEJORADO CON ARTE Y FÍSICAS ============ */
 const cCanvas = document.getElementById('cakeCanvas');
 const ctx = cCanvas.getContext('2d');
@@ -375,44 +297,35 @@ const sprinkles = Array.from({length: 25}, () => ({
   x: 70 + Math.random()*140, y: 80 + Math.random()*30,
   c: ['#fff', '#51e5ff', '#ffd66b', '#ffb8b8'][Math.floor(Math.random()*4)]
 }));
-
 function drawCake(){
   ctx.clearRect(0,0,280,200);
   frame += 0.05;
   const bounce = Math.sin(frame) * 1.5;
-
   ctx.fillStyle = 'rgba(0,0,0,0.3)'; ctx.beginPath(); ctx.ellipse(140, 185 + bounce, 110, 10, 0, 0, Math.PI*2); ctx.fill();
   ctx.fillStyle = 'rgba(255,255,255,0.15)'; ctx.beginPath(); ctx.ellipse(140, 180 + bounce, 115, 12, 0, 0, Math.PI*2); ctx.fill();
   ctx.strokeStyle = 'rgba(255,255,255,0.3)'; ctx.lineWidth = 2; ctx.stroke();
-
   ctx.fillStyle = '#2a2456'; ctx.beginPath(); ctx.ellipse(140, 175 + bounce, 100, 14, 0, 0, Math.PI*2); ctx.fill();
   ctx.fillStyle = '#ff6b8b'; ctx.beginPath(); ctx.roundRect(50, 120 + bounce, 180, 55, [16]); ctx.fill();
-
   ctx.fillStyle = '#c084fc'; ctx.beginPath(); ctx.roundRect(70, 75 + bounce, 140, 50, [14]); ctx.fill();
   ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.roundRect(70, 75 + bounce, 140, 18, [12]); ctx.fill();
-
   sprinkles.forEach(sp => {
     ctx.fillStyle = sp.c; ctx.beginPath(); ctx.arc(sp.x, sp.y + bounce, 2, 0, Math.PI*2); ctx.fill();
   });
-
   [100, 140, 180].forEach((x, idx) => {
     ctx.fillStyle = (idx%2===0) ? '#51e5ff' : '#ffd66b';
     ctx.fillRect(x-4, 45 + bounce, 8, 30);
-
     if(candlesLit){
       const fl = Math.sin(frame*5 + idx)*1.5;
       const grad = ctx.createRadialGradient(x, 35 + bounce, 0, x, 35 + bounce, 30 + fl*5);
       grad.addColorStop(0, 'rgba(255, 214, 107, 0.4)');
       grad.addColorStop(1, 'rgba(255, 214, 107, 0)');
       ctx.fillStyle = grad; ctx.beginPath(); ctx.arc(x, 35 + bounce, 30 + fl*5, 0, Math.PI*2); ctx.fill();
-
       ctx.fillStyle = '#ff9f43'; ctx.beginPath(); ctx.ellipse(x, 35 + bounce + (fl*0.3), 5, 8+fl, 0, 0, Math.PI*2); ctx.fill();
       ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.ellipse(x, 37 + bounce, 2.5, 4, 0, 0, Math.PI*2); ctx.fill();
     } else {
       ctx.fillStyle = '#333'; ctx.beginPath(); ctx.ellipse(x, 42 + bounce, 2, 4, 0, 0, Math.PI*2); ctx.fill();
     }
   });
-
   if(!candlesLit && smokeParticles.length > 0) {
     for (let i = smokeParticles.length - 1; i >= 0; i--) {
       let p = smokeParticles[i];
@@ -425,12 +338,10 @@ function drawCake(){
   requestAnimationFrame(drawCake);
 }
 drawCake();
-
 function soplar(e){
   if(e) e.stopPropagation();
   if(!candlesLit) return;
   candlesLit = false; document.body.classList.add('lights-out');
-
   [100, 140, 180].forEach(x => {
     for(let i=0; i<12; i++) {
       smokeParticles.push({
@@ -443,32 +354,89 @@ function soplar(e){
   confetti({ particleCount: 100, spread: 100, origin: { y: 0.5 }, colors: ['#38e0ff', '#c084fc', '#fff'] });
 }
 
+/* ============ MÚSICA DE FONDO REAL (mp3), A PRUEBA DE iPHONE ============ */
+const bgMusic = document.getElementById('bgMusic');
+bgMusic.volume = 0.55;
+
+let musicStarted = false;
+let musicToastTimer = null;
+
+function updateMusicIcon(playing){
+  const btn = document.getElementById('musicBtn');
+  btn.classList.toggle('playing', playing);
+  btn.textContent = playing ? '🔊' : '🎵';
+}
+
+function showMusicToast(){
+  const toast = document.getElementById('musicToast');
+  toast.classList.add('show');
+  clearTimeout(musicToastTimer);
+  musicToastTimer = setTimeout(() => toast.classList.remove('show'), 4000);
+}
+function hideMusicToast(){
+  document.getElementById('musicToast').classList.remove('show');
+}
+
+// Intento de reproducir; si el navegador lo bloquea (iOS/Android sin gesto del usuario)
+// mostramos un aviso discreto y quedamos a la espera del primer toque.
+function attemptPlay(){
+  const playPromise = bgMusic.play();
+  if (playPromise !== undefined) {
+    playPromise.then(() => {
+      musicStarted = true;
+      hideMusicToast();
+    }).catch(() => {
+      if (!musicStarted) showMusicToast();
+    });
+  }
+}
+
+bgMusic.addEventListener('play', () => updateMusicIcon(true));
+bgMusic.addEventListener('pause', () => updateMusicIcon(false));
+bgMusic.addEventListener('error', () => {
+  console.warn('No se pudo cargar cancion.mp3: verifica que el archivo esté en la misma carpeta que este HTML.');
+});
+
+// 1) Intento automático al cargar (funciona en desktop / algunos Android)
+window.addEventListener('load', attemptPlay);
+
+// 2) Red de seguridad universal: el primer toque/click en CUALQUIER parte
+//    de la tarjeta activa la música si todavía no sonaba (requisito de iOS Safari).
+['touchend', 'pointerdown', 'click'].forEach(evt => {
+  document.addEventListener(evt, function onFirstInteraction(){
+    if (!musicStarted) attemptPlay();
+  }, { passive: true });
+});
+
+function toggleMusic(e){
+  if(e) e.stopPropagation();
+  if (bgMusic.paused) {
+    attemptPlay();
+  } else {
+    bgMusic.pause();
+  }
+}
 
 /* ============ SCRATCH CARD (IPHONE PROOF) ============ */
 const scratchCanvas = document.getElementById('scratchCanvas');
 const sCtx = scratchCanvas.getContext('2d', { willReadFrequently: true });
 let isDragging = false, isUnlocked = false;
-
 function initScratchCard() {
   const cont = document.getElementById('scratchContainer');
   scratchCanvas.width = cont.clientWidth; scratchCanvas.height = cont.clientHeight;
   const gradient = sCtx.createLinearGradient(0, 0, scratchCanvas.width, scratchCanvas.height);
   gradient.addColorStop(0, '#fbbf24'); gradient.addColorStop(0.5, '#f59e0b'); gradient.addColorStop(1, '#d97706');
   sCtx.fillStyle = gradient; sCtx.fillRect(0, 0, scratchCanvas.width, scratchCanvas.height);
-
   sCtx.fillStyle = 'rgba(255,255,255,0.1)';
   for(let i=0; i<100; i++) {
     sCtx.beginPath(); sCtx.arc(Math.random()*scratchCanvas.width, Math.random()*scratchCanvas.height, Math.random()*5, 0, Math.PI*2); sCtx.fill();
   }
-
   sCtx.fillStyle = 'rgba(255,255,255,0.8)'; sCtx.font = 'bold 26px Outfit';
   sCtx.textAlign = 'center'; sCtx.textBaseline = 'middle';
   sCtx.shadowColor = 'rgba(0,0,0,0.3)'; sCtx.shadowBlur = 4;
   sCtx.fillText('RASCA AQUÍ 🪙', scratchCanvas.width/2, scratchCanvas.height/2);
-
   sCtx.globalCompositeOperation = 'destination-out';
   sCtx.shadowBlur = 0;
-
   isUnlocked = false;
   document.getElementById('btnReclamar').style.display = 'none';
   document.getElementById('scratchHint').style.display = 'block';
@@ -476,7 +444,6 @@ function initScratchCard() {
   scratchCanvas.style.opacity = '1';
   scratchCanvas.style.pointerEvents = 'auto';
 }
-
 function checkScratchPercentage() {
   const pixels = sCtx.getImageData(0, 0, scratchCanvas.width, scratchCanvas.height).data;
   let cleared = 0, total = pixels.length / 4;
@@ -485,7 +452,6 @@ function checkScratchPercentage() {
   }
   if ((cleared / (total/4)) > 0.45) revealVoucher();
 }
-
 function revealVoucher() {
   isUnlocked = true;
   scratchCanvas.style.pointerEvents = 'none';
@@ -495,20 +461,17 @@ function revealVoucher() {
   document.getElementById('scratchHint').style.display = 'none';
   confetti({ particleCount: 60, spread: 80, origin: { y: 0.4 }, zIndex: 300 });
 }
-
 function getPos(e) {
   const rect = scratchCanvas.getBoundingClientRect();
   const clientX = e.touches && e.touches.length > 0 ? e.touches[0].clientX : e.clientX;
   const clientY = e.touches && e.touches.length > 0 ? e.touches[0].clientY : e.clientY;
   return { x: clientX - rect.left, y: clientY - rect.top };
 }
-
 function scratch(e) {
   if (isUnlocked) return;
   const pos = getPos(e);
   sCtx.beginPath(); sCtx.arc(pos.x, pos.y, 25, 0, Math.PI * 2); sCtx.fill();
 }
-
 scratchCanvas.addEventListener('mousedown', (e) => { isDragging = true; scratch(e); });
 scratchCanvas.addEventListener('mousemove', (e) => {
   if (isDragging) { scratch(e); if(Math.random() > 0.8) checkScratchPercentage(); }
@@ -517,24 +480,20 @@ window.addEventListener('mouseup', () => {
   if(isDragging && !isUnlocked) checkScratchPercentage();
   isDragging = false;
 });
-
 scratchCanvas.addEventListener('touchstart', (e) => {
   e.preventDefault();
   isDragging = true;
   scratch(e);
 }, { passive: false });
-
 scratchCanvas.addEventListener('touchmove', (e) => {
   e.preventDefault();
   if (isDragging) { scratch(e); if(Math.random() > 0.8) checkScratchPercentage(); }
 }, { passive: false });
-
 scratchCanvas.addEventListener('touchend', (e) => {
   e.preventDefault();
   if(isDragging && !isUnlocked) checkScratchPercentage();
   isDragging = false;
 }, { passive: false });
-
 /* ============ UI CONTROLS ============ */
 function openVoucher(e){
   if(e) e.stopPropagation();
@@ -543,30 +502,24 @@ function openVoucher(e){
   modal.classList.add('show');
   setTimeout(initScratchCard, 300);
 }
-
 function closeVoucher(e){
   if(e) { e.stopPropagation(); if(e.target.id === 'scratchCanvas') return; }
   const modal = document.getElementById('tacoModal');
   modal.style.opacity = '0';
   setTimeout(() => modal.classList.remove('show'), 500);
 }
-
 let isProcessingClaim = false;
-
 function tacoRain(e) {
   if (e) e.stopPropagation();
   if (isProcessingClaim) return;
   isProcessingClaim = true;
-
   const btn = document.getElementById('btnReclamar');
   btn.innerHTML = "¡Preparando orden... 🛵💨!";
   btn.style.background = "linear-gradient(135deg, #10b981, #059669)";
   btn.disabled = true;
-
   const taco = confetti.shapeFromText({ text: '🌮', scalar: 3 });
   const heart = confetti.shapeFromText({ text: '💛', scalar: 2 });
   const end = Date.now() + 2500;
-
   (function frame() {
     confetti({ shapes: [taco, heart], particleCount: 3, angle: 60, spread: 55, origin: { x: 0, y: 0.8 }, zIndex: 300 });
     confetti({ shapes: [taco, heart], particleCount: 3, angle: 120, spread: 55, origin: { x: 1, y: 0.8 }, zIndex: 300 });
@@ -582,12 +535,10 @@ function tacoRain(e) {
     }
   }());
 }
-
 function celebrar(e){
   if(e) e.stopPropagation();
   confetti({ particleCount: 150, spread: 120, origin: { y: 0.6 }, colors: ['#ffcf54', '#ff6b8b', '#38e0ff', '#c084fc'] });
 }
-
 function abrirRegalo(){
   const g = document.getElementById('giftBox');
   const open = g.classList.toggle('open');
@@ -598,7 +549,6 @@ function abrirRegalo(){
     confetti({ particleCount: 80, spread: 80, origin: { y: 0.8 }, colors: ['#ffcf54', '#c084fc'] });
   }
 }
-
 window.addEventListener('resize', () => { if(document.getElementById('tacoModal').classList.contains('show')) initScratchCard(); });
 </script>
 </body>
